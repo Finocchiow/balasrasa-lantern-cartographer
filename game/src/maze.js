@@ -89,7 +89,7 @@ export function distancesFrom(maze, start) {
   return dist;
 }
 
-export function findPath(maze, start, goal) {
+export function findPath(maze, start, goal, allowed = null) {
   if (start.x === goal.x && start.y === goal.y) return [];
   const cameFrom = new Map();
   const queue = [start];
@@ -101,6 +101,7 @@ export function findPath(maze, start, goal) {
       const next = { x: current.x + dir.dx, y: current.y + dir.dy };
       const idx = cellIndex(maze, next.x, next.y);
       if (cameFrom.has(idx)) continue;
+      if (allowed && !allowed.has(idx)) continue;
       cameFrom.set(idx, current);
       if (next.x === goal.x && next.y === goal.y) {
         const path = [];

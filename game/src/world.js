@@ -142,7 +142,12 @@ export function queuePathTo(world, goal) {
     world.toast = 'The lighthouse gate is locked. Find the brass key first.';
     world.toastSeconds = 3.5;
   }
-  const path = findPath(world.maze, world.player, target);
+  if (!world.explored.has(cellIndex(world.maze, target.x, target.y))) {
+    world.toast = 'That cell is not charted yet. Walk closer by lantern light.';
+    world.toastSeconds = 3.5;
+    return false;
+  }
+  const path = findPath(world.maze, world.player, target, world.explored);
   if (!path || path.length === 0) return false;
   world.queue = path;
   return true;
